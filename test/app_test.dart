@@ -44,8 +44,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Descripción ${title.split(' ').last}'), findsOneWidget);
     expect(find.text('★ 4.5 / 5'), findsOneWidget);
-    await tester.pageBack();
+    // Identifica la flecha por su tipo para admitir cualquier idioma.
+    final volver = find.byType(BackButton);
+    expect(volver, findsOneWidget);
+    await tester.tap(volver);
     await tester.pumpAndSettle();
+    expect(find.text('Detalle del producto'), findsNothing);
+    expect(find.text('Catálogo'), findsOneWidget);
     expect(tester.getTopLeft(find.text(title)), position);
   });
 }
