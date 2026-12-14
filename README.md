@@ -4,9 +4,23 @@ Aplicación móvil de comercio electrónico desarrollada en Flutter para Program
 
 **Estudiante:** Jonathan Magallanes (@jmagallanes-sketch) · **Docente:** Gregorio Cruz
 
+**Prototipo de estudio asistido por IA.** La consigna prohíbe entregar una aplicación generada íntegramente por IA. El estudiante debe desarrollar su propia implementación y documentar la asistencia recibida.
+
 ## Estado del proyecto
 
-El catálogo consulta https://fakestoreapi.com/products y muestra imágenes y precios en USD. Las fichas en español de los 20 productos se mantienen por identificador en `lib/services/catalog_es.dart`. Los precios, las fotos y las valoraciones provienen de la API. Si falla, pulsa Reintentar. Al tocar una tarjeta, Navigator abre el detalle con el objeto Product ya cargado. La flecha de regreso conserva la posición del catálogo. La lupa abre el formulario de búsqueda por nombre o categoría. Se requieren tres caracteres después de quitar espacios externos. Prueba con «joyeria» para encontrar «Joyería». Quedan pendientes los favoritos persistentes.
+El catálogo consulta https://fakestoreapi.com/products y muestra imágenes y precios en USD. Las fichas en español de los 20 productos se mantienen por identificador en `lib/services/catalog_es.dart`. Los precios, las fotos y las valoraciones provienen de la API. Si falla, pulsa Reintentar. Al tocar una tarjeta, Navigator abre el detalle con el objeto Product ya cargado. La flecha de regreso conserva la posición del catálogo. La lupa abre el formulario de búsqueda por nombre o categoría. Se requieren tres caracteres después de quitar espacios externos. Prueba con «joyeria» para encontrar «Joyería». Desde el detalle se puede guardar un favorito con el corazón y agregar unidades al carrito. El catálogo permite consultar ambas listas. El carrito calcula subtotales y total en centavos, admite hasta 99 unidades por artículo y pide confirmación para vaciarse. No procesa pagos.
+
+## Datos y pruebas
+
+Provider comparte el estado entre las cinco pantallas. SharedPreferencesAsync guarda identificadores y cantidades en el dispositivo. Cada inicio requiere conexión para recuperar el catálogo y precios actuales. Cambiar de navegador, dominio o dispositivo no transfiere los datos.
+
+1. Abre la camiseta de USD 22,30, toca el corazón y agrégala al carrito dos veces.
+2. Vuelve al catálogo, entra en Carrito y comprueba USD 44,60 si el precio no ha cambiado.
+3. Cierra y abre la aplicación en el mismo origen. Comprueba Favoritos y Carrito.
+4. Vacía el carrito y comprueba que el favorito se mantiene.
+5. Prueba la búsqueda vacía, con dos letras y con «joyeria». Para documentar el error, desconecta la red desde el navegador antes de recargar y vuelve a conectarla antes de pulsar Reintentar.
+
+Las pruebas automatizadas simulan el almacenamiento. La comprobación tras el cierre requiere una prueba real. Las capturas deben incluir usuario y fecha.
 
 ## Abrir en el navegador
 
@@ -47,4 +61,4 @@ Lee lib/models/product.dart y test/product_test.dart. Explica por qué un precio
 
 ## Uso de IA
 
-ChatGPT preparó la configuración de Codespaces y Actions, la pantalla inicial, el catálogo, las tarjetas, los textos en español, la navegación al detalle, el formulario de búsqueda, el servicio HTTP, el modelo Product, las pruebas y esta guía. El estudiante debe revisar, adaptar y explicar estos aportes y registrar los cambios en su declaración final.
+ChatGPT preparó la configuración de Codespaces y Actions, la pantalla inicial, el catálogo, las tarjetas, los textos en español, la navegación al detalle, el formulario de búsqueda, los módulos de favoritos y carrito, la integración de Provider y almacenamiento, el servicio HTTP, el modelo Product, las pruebas y esta guía. El estudiante debe revisar, adaptar y explicar estos aportes y registrar los cambios en su declaración final.

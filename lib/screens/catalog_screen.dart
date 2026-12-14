@@ -1,3 +1,6 @@
+import 'package:provider/provider.dart';
+import '../providers/shop.dart';
+import 'saved_screen.dart';
 import 'search_screen.dart';
 import 'product_detail.dart';
 import 'package:material_ui/material_ui.dart';
@@ -47,6 +50,13 @@ class _CatalogScreenState extends State<CatalogScreen> {
               ]),
             );
           }
+          final units = context.watch<Shop>().units;
+          void open(bool cart) {
+            Navigator.of(context).push(MaterialPageRoute<void>(
+              builder: (_) => SavedScreen(products: items, cart: cart),
+            ));
+          }
+
           return Align(
             alignment: Alignment.topCenter,
             child: ConstrainedBox(
@@ -69,6 +79,18 @@ class _CatalogScreenState extends State<CatalogScreen> {
                     ),
                   ]),
                 ),
+                Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+                  TextButton.icon(
+                    onPressed: () => open(false),
+                    icon: const Icon(Icons.favorite_border),
+                    label: const Text('Favoritos'),
+                  ),
+                  TextButton.icon(
+                    onPressed: () => open(true),
+                    icon: const Icon(Icons.shopping_cart_outlined),
+                    label: Text('Carrito ($units)'),
+                  ),
+                ]),
                 Expanded(
                   child: GridView.builder(
                     padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),

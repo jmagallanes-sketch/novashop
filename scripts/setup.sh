@@ -18,6 +18,10 @@ if [[ ! -d android || ! -d web ]]; then
     fi
   done
 fi
+manifest=android/app/src/main/AndroidManifest.xml
+if [[ -f "$manifest" ]] && ! grep -q 'android.permission.INTERNET' "$manifest"; then
+  sed -i '/<application/i\    <uses-permission android:name="android.permission.INTERNET" />' "$manifest"
+fi
 flutter pub get
 flutter analyze
 flutter test
