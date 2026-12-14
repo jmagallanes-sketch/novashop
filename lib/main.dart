@@ -12,6 +12,9 @@ class NovaShop extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      locale: const Locale('es', 'EC'),
+      supportedLocales: const [Locale('es', 'EC')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       title: 'NovaShop',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(

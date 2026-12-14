@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/product.dart';
 
+import 'catalog_es.dart';
+
 Future<List<Product>> fetchProducts() async {
   final url = Uri.https('fakestoreapi.com', '/products');
   final response = await http.get(url).timeout(const Duration(seconds: 15));
@@ -14,6 +16,6 @@ Future<List<Product>> fetchProducts() async {
     if (item is! Map<String, dynamic>) {
       throw const FormatException('Se esperaba un producto');
     }
-    return Product.fromJson(item);
+    return Product.fromJson(enEspanol(item));
   }).toList();
 }
