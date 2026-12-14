@@ -3,6 +3,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publicar:
+        description: Publicar la APK de prueba en Releases
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -24,3 +29,20 @@ jobs:
           name: NovaShop-debug
           path: build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
+
+  publicar:
+    if: github.event_name == 'workflow_dispatch' && inputs.publicar && github.ref == 'refs/heads/main'
+    needs: android
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: NovaShop-debug
+      - name: Publicar versión académica de prueba
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mv app-debug.apk NovaShop.apk
+          gh release create "prueba-$GITHUB_RUN_ID" NovaShop.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "NovaShop · Prueba $GITHUB_RUN_NUMBER" --notes "APK de depuración para evaluación académica. Sin pagos reales." --prerelease

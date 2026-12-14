@@ -54,11 +54,39 @@ Lee lib/models/product.dart y test/product_test.dart. Explica por qué un precio
 
 [GitHub Actions](https://github.com/jmagallanes-sketch/novashop/actions/workflows/android.yml) genera NovaShop-debug cuando la verificación termina correctamente. Es una compilación de desarrollo. Queda pendiente la publicación en Releases o el video de demostración.
 
-## Investigación y evidencias pendientes
+## Capturas de desarrollo
 
-- Provider para compartir favoritos. Documentar la configuración, dificultades, fragmento explicado y tres fuentes consultadas.
+Estas capturas corresponden a la primera versión, antes de traducir las fichas.
+
+![Catálogo de productos](docs/catalogo.png)
+![Detalle de la camiseta](docs/detalle.png)
+
+## Gestión de estado con Provider
+
+El catálogo y el detalle necesitan reflejar la misma selección de favoritos. En lugar de copiar la lista entre rutas, NovaShop mantiene una instancia de Shop sobre MaterialApp. Las dependencias provider y shared_preferences se instalan con `flutter pub get`.
+
+```dart
+final liked = context.select<Shop, bool>((shop) => shop.liked(id));
+```
+
+En el botón de favoritos, select observa si el identificador está guardado. Al pulsar, context.read obtiene Shop sin crear otra suscripción. toggle cambia la selección y _commit avisa a la interfaz con notifyListeners. La persistencia es otra operación. Para evitar que una escritura lenta reemplace cambios posteriores, _writes encadena los guardados. Si un guardado falla, la interfaz avisa al usuario.
+
+Fuentes técnicas para revisar
+- [Flutter: gestión del estado](https://docs.flutter.dev/data-and-backend/state-mgmt/simple)
+- [Provider en pub.dev](https://pub.dev/packages/provider)
+- [ChangeNotifier](https://api.flutter.dev/flutter/foundation/ChangeNotifier-class.html)
+
+## Colaboración y entrega
+
+Trabajo individual hasta la fecha. No se documentaron colaboradores ni PR cruzados. [Historial](https://github.com/jmagallanes-sketch/novashop/commits/main/) · [Versiones de Android](https://github.com/jmagallanes-sketch/novashop/releases).
+
+Para publicar una APK de prueba, en Actions selecciona Verificar NovaShop y ejecuta Run workflow en main con la opción de publicar activada. La publicación requiere permisos de escritura y pruebas correctas. Comprueba el archivo descargable antes de entregar.
+
+## Evidencias pendientes
+
+- Explicar personalmente la implementación, pruebas y dificultades observadas.
 - Añadir capturas reales, enlaces de entrega y PR recibidos con sus autores cuando existan.
 
 ## Uso de IA
 
-ChatGPT preparó la configuración de Codespaces y Actions, la pantalla inicial, el catálogo, las tarjetas, los textos en español, la navegación al detalle, el formulario de búsqueda, los módulos de favoritos y carrito, la integración de Provider y almacenamiento, el servicio HTTP, el modelo Product, las pruebas y esta guía. El estudiante debe revisar, adaptar y explicar estos aportes y registrar los cambios en su declaración final.
+ChatGPT preparó la configuración de Codespaces y Actions, la pantalla inicial, el catálogo, las tarjetas, los textos en español, la navegación al detalle, el formulario de búsqueda, los módulos de favoritos y carrito, la integración de Provider y almacenamiento, el servicio HTTP, el modelo Product, las pruebas, la síntesis técnica y esta guía. El estudiante debe revisar, adaptar y explicar estos aportes y registrar los cambios en su declaración final.
