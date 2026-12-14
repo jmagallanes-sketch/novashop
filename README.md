@@ -6,7 +6,7 @@ Aplicación móvil de comercio electrónico desarrollada en Flutter para Program
 
 ## Estado del proyecto
 
-Prototipo inicial con pantalla de bienvenida, modelo Product y pruebas. El catálogo de Fake Store API, la búsqueda, el detalle y los favoritos con Provider y almacenamiento local están pendientes.
+El catálogo consulta https://fakestoreapi.com/products y muestra imágenes y precios en USD. Si falla, pulsa Reintentar. Quedan pendientes la búsqueda, el detalle y los favoritos persistentes.
 
 ## Abrir en el navegador
 
@@ -47,4 +47,4 @@ Lee lib/models/product.dart y test/product_test.dart. Explica por qué un precio
 
 ## Uso de IA
 
-ChatGPT preparó la configuración de Codespaces y Actions, la pantalla inicial, el modelo Product, las pruebas y esta guía. El estudiante debe revisar, adaptar y explicar estos aportes y registrar los cambios en su declaración final.
+ChatGPT preparó la configuración de Codespaces y Actions, la pantalla inicial, el catálogo, las tarjetas, el servicio HTTP, el modelo Product, las pruebas y esta guía. El estudiante debe revisar, adaptar y explicar estos aportes y registrar los cambios en su declaración final.

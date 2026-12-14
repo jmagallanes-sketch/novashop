@@ -3,7 +3,14 @@ class Product {
   final String title;
   final double price;
 
-  const Product({required this.id, required this.title, required this.price});
+  final String? image;
+
+  const Product({
+    required this.id,
+    required this.title,
+    required this.price,
+    this.image,
+  });
 
   factory Product.fromJson(Map<String, dynamic> json) {
     final id = json['id'];
@@ -13,6 +20,12 @@ class Product {
         price is! num || !price.isFinite || price < 0) {
       throw const FormatException('Datos de producto inválidos');
     }
-    return Product(id: id, title: title.trim(), price: price.toDouble());
+    final image = json['image'];
+    return Product(
+      id: id,
+      title: title.trim(),
+      price: price.toDouble(),
+      image: image is String && image.startsWith('https://') ? image : null,
+    );
   }
 }

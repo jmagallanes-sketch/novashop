@@ -1,0 +1,81 @@
+import 'package:material_ui/material_ui.dart';
+import '../models/product.dart';
+import '../widgets/product_card.dart';
+
+class CatalogScreen extends StatefulWidget {
+  final Future<List<Product>> Function() load;
+  const CatalogScreen({super.key, required this.load});
+
+  @override
+  State<CatalogScreen> createState() => _CatalogScreenState();
+}
+
+class _CatalogScreenState extends State<CatalogScreen> {
+  // Conserva la petición aunque cambie el tamaño de la ventana.
+  late Future<List<Product>> products = widget.load();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: const Color(0xFF10233E),
+        foregroundColor: Colors.white,
+        leading: const Icon(Icons.shopping_bag_outlined, color: Color(0xFF62E7D3)),
+        titleSpacing: 0,
+        title: const Text('NovaShop', style: TextStyle(fontWeight: FontWeight.bold)),
+      ),
+      body: FutureBuilder<List<Product>>(
+        future: products,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          final items = snapshot.data ?? <Product>[];
+          if (snapshot.hasError || items.isEmpty) {
+            return Center(
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                Text(snapshot.hasError
+                    ? 'No se pudo cargar el catálogo.'
+                    : 'Por ahora no hay productos.'),
+                const SizedBox(height: 12),
+                FilledButton(
+                  onPressed: () => setState(() { products = widget.load(); }),
+                  child: const Text('Reintentar'),
+                ),
+              ]),
+            );
+          }
+          return Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1120),
+              child: Column(children: [
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(children: [
+                    const Expanded(child: Text('Catálogo',
+                      style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold))),
+                    Text('${items.length} · USD'),
+                  ]),
+                ),
+                Expanded(
+                  child: GridView.builder(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                    gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                      maxCrossAxisExtent: 275,
+                      mainAxisExtent: 295,
+                      crossAxisSpacing: 12,
+                      mainAxisSpacing: 12,
+                    ),
+                    itemCount: items.length,
+                    itemBuilder: (context, i) => ProductCard(product: items[i]),
+                  ),
+                ),
+              ]),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
