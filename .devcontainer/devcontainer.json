@@ -1,0 +1,17 @@
+{
+  "name": "NovaShop",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:/home/vscode/flutter/bin"
+  },
+  "postCreateCommand": "bash scripts/setup.sh",
+  "forwardPorts": [
+    8080
+  ],
+  "portsAttributes": {
+    "8080": {
+      "label": "NovaShop",
+      "onAutoForward": "notify"
+    }
+  }
+}
