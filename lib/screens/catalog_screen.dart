@@ -1,3 +1,4 @@
+import 'product_detail.dart';
 import 'package:material_ui/material_ui.dart';
 import '../models/product.dart';
 import '../widgets/product_card.dart';
@@ -68,7 +69,15 @@ class _CatalogScreenState extends State<CatalogScreen> {
                       mainAxisSpacing: 12,
                     ),
                     itemCount: items.length,
-                    itemBuilder: (context, i) => ProductCard(product: items[i]),
+                    itemBuilder: (context, i) => InkWell(
+                      borderRadius: BorderRadius.circular(12),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => ProductDetail(product: items[i]),
+                        ),
+                      ),
+                      child: ProductCard(product: items[i]),
+                    ),
                   ),
                 ),
               ]),
