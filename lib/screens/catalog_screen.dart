@@ -1,3 +1,4 @@
+import 'search_screen.dart';
 import 'product_detail.dart';
 import 'package:material_ui/material_ui.dart';
 import '../models/product.dart';
@@ -57,6 +58,15 @@ class _CatalogScreenState extends State<CatalogScreen> {
                     const Expanded(child: Text('Catálogo',
                       style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold))),
                     Text('${items.length} · USD'),
+                    IconButton(
+                      tooltip: 'Buscar productos',
+                      icon: const Icon(Icons.search),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => SearchScreen(products: items),
+                        ),
+                      ),
+                    ),
                   ]),
                 ),
                 Expanded(
